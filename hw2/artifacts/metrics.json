@@ -1,0 +1,151 @@
+{
+  "track": "nlp",
+  "model": "google/bert_uncased_L-2_H-128_A-2",
+  "revision": "12e6feda7b005864b03bd5f7f5b6a7d00f24c82e",
+  "dataset": "tomaarsen/conll2003",
+  "classes": [
+    "LOC",
+    "MISC",
+    "ORG",
+    "PER"
+  ],
+  "n_train": 14041,
+  "n_val": 3250,
+  "n_test": 3453,
+  "params_total": 4370569,
+  "baseline": {
+    "majority": {
+      "f1_micro": 0.6536467334946422,
+      "f1_macro": 0.6522744828017976,
+      "precision": 0.6717584369449379,
+      "recall": 0.6364860316391787
+    },
+    "random_head": {
+      "f1_micro": 0.019178454842219805,
+      "f1_macro": 0.020707316878738332,
+      "precision": 0.012017386857581181,
+      "recall": 0.04745876809155167
+    }
+  },
+  "final": {
+    "f1_micro": 0.7823973613401614,
+    "f1_macro": 0.7638983248349367,
+    "precision": 0.7674101821896816,
+    "recall": 0.7979815864022662,
+    "token_f1": 0.8261300309597523,
+    "per_type": {
+      "LOC": {
+        "precision": 0.8214689265536723,
+        "recall": 0.8717026378896883,
+        "f1-score": 0.8458406050029088,
+        "support": 1668
+      },
+      "MISC": {
+        "precision": 0.6460055096418733,
+        "recall": 0.6680911680911681,
+        "f1-score": 0.6568627450980392,
+        "support": 702
+      },
+      "ORG": {
+        "precision": 0.6919374247894103,
+        "recall": 0.6923540036122817,
+        "f1-score": 0.6921456515197111,
+        "support": 1661
+      },
+      "PER": {
+        "precision": 0.8361516034985422,
+        "recall": 0.8868274582560297,
+        "f1-score": 0.8607442977190876,
+        "support": 1617
+      }
+    }
+  },
+  "ablation": {
+    "variant": "freeze",
+    "full": 0.8249689954526662,
+    "variant_f1": 0.11496713040819447,
+    "delta_f1": -0.7100018650444717,
+    "full_seconds": 45.775448453000024,
+    "variant_seconds": 37.169757335999975,
+    "full_trainable": 4370569,
+    "variant_trainable": 1161
+  },
+  "errors": {
+    "correct": 4989,
+    "boundary": 350,
+    "type": 389,
+    "missed": 214,
+    "spurious": 213
+  },
+  "device": "Tesla T4",
+  "train_time_sec": 45.775448453000024,
+  "fast_mode": false,
+  "bonus": {
+    "6.2": {
+      "tiny": {
+        "validation_f1": 0.8249689954526662,
+        "test_f1": 0.7823973613401614,
+        "seconds": 45.775448453000024,
+        "batch_ms": 22.324449133331353,
+        "params": 4370569
+      },
+      "distilbert": {
+        "validation_f1": 0.9310980720871752,
+        "test_f1": 0.8984945857910027,
+        "seconds": 118.45025376400002,
+        "batch_ms": 35.464270599997384,
+        "params": 66369801
+      }
+    },
+    "6.3": {
+      "lowercase": {
+        "f1_micro": 0.8249689954526662,
+        "f1_macro": 0.8047741557371464,
+        "precision": 0.810823988298391,
+        "recall": 0.8396162908111747,
+        "changed_words": 11276,
+        "delta_f1": 0.0
+      },
+      "typos": {
+        "f1_micro": 0.5770023354856436,
+        "f1_macro": 0.578727322218514,
+        "precision": 0.48746518105849584,
+        "recall": 0.7068327162571525,
+        "changed_words": 6611,
+        "delta_f1": -0.2479666599670226
+      }
+    },
+    "6.4": {
+      "device": "CPU",
+      "threads": 1,
+      "batch_size": 32,
+      "repeats": 20,
+      "float_ms": 21.831472299999177,
+      "int8_ms": 22.272415049997107,
+      "speedup": 0.980202292880763,
+      "float_f1": 0.8251343530384457,
+      "int8_f1": 0.8245309529713201,
+      "delta_f1": -0.0006034000671256701,
+      "float_state_bytes": 17497326,
+      "int8_state_bytes": 16324512
+    },
+    "6.5": {
+      "mean": {
+        "threshold": 0.6815124154090881,
+        "f1": 0.8369313113291704,
+        "threshold_zero_f1": 0.8249689954526664,
+        "delta_f1": 0.011962315876503982,
+        "precision": 0.8904707668944571,
+        "recall": 0.789464826657691
+      },
+      "min": {
+        "threshold": 0.5363472700119019,
+        "f1": 0.8340807174887892,
+        "threshold_zero_f1": 0.8249689954526664,
+        "delta_f1": 0.00911172203612276,
+        "precision": 0.855323664662186,
+        "recall": 0.8138673847189498
+      }
+    }
+  }
+}
