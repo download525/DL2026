@@ -1,0 +1,17 @@
+{
+  "isu": "465327",
+  "python": "3.14.5",
+  "torch": "2.11.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cudnn_deterministic": true,
+  "tf32_enabled": false,
+  "fast_mode": false,
+  "attack_track": "targeted",
+  "bonus_tasks": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5"
+  ]
+}
